@@ -1,0 +1,9 @@
+{
+  "name": "smart-campus-practice-13",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Smart Campus Room Availability Checker — Practice #13 Team Workflow",
+  "scripts": {
+    "test": "node --test tests/availability.test.js"
+  }
+}
