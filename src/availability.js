@@ -14,8 +14,15 @@ export function checkRoomAvailability({ startMinutes, durationMinutes, nowMinute
   if (startMinutes <= nowMinutes) {
     return { isAvailable: false, reasonCode: 'PAST_START_TIME', message: 'Start time must be in the future (after the current reference time).' };
   }
-  if (!Number.isFinite(durationMinutes) || durationMinutes <= 0 || durationMinutes > MAX_DURATION_MINUTES) {
-    return { isAvailable: false, reasonCode: 'INVALID_DURATION', message: 'Invalid duration.' };
+  if (!Number.isFinite(durationMinutes) || durationMinutes <= 0) {
+    return { isAvailable: false, reasonCode: 'INVALID_DURATION', message: 'Duration must be greater than 0 minutes (choose between 1 and 120 minutes).' };
+  }
+  if (durationMinutes > MAX_DURATION_MINUTES) {
+    return {
+      isAvailable: false,
+      reasonCode: 'INVALID_DURATION',
+      message: `Booking duration cannot exceed ${MAX_DURATION_MINUTES} minutes (requested: ${durationMinutes} minutes). Please choose a duration between 1 and ${MAX_DURATION_MINUTES} minutes.`
+    };
   }
   const endMinutes = startMinutes + durationMinutes;
   if (endMinutes > 1440) {
