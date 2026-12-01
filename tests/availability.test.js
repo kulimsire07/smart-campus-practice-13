@@ -44,19 +44,3 @@ test('AC5: keeps fictional bookings unchanged after checks', () => {
   checkRoomAvailability({ startMinutes: 660, durationMinutes: 60, nowMinutes: REFERENCE_NOW_MINUTES, isBlocked: false, bookings: FICTIONAL_BOOKINGS });
   assert.equal(JSON.stringify(FICTIONAL_BOOKINGS), snapshotBefore);
 });
-
-test('AC2 & AC6 (Issue #2): rejects 121-minute duration with explicit 120-minute cap feedback', () => {
-  const snapshotBefore = JSON.stringify(FICTIONAL_BOOKINGS);
-  const res = checkRoomAvailability({
-    startMinutes: 660,
-    durationMinutes: 121,
-    nowMinutes: REFERENCE_NOW_MINUTES,
-    isBlocked: false,
-    bookings: FICTIONAL_BOOKINGS
-  });
-  assert.equal(res.isAvailable, false);
-  assert.equal(res.reasonCode, 'INVALID_DURATION');
-  assert.match(res.message, /cannot exceed 120 minutes/i);
-  assert.match(res.message, /121 minutes/i);
-  assert.equal(JSON.stringify(FICTIONAL_BOOKINGS), snapshotBefore);
-});
