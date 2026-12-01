@@ -3,7 +3,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Course & Practice** | Software Engineering — Lesson #13 / Practice Work #13 (Submission Subject: Practice #14) |
+| **Course & Practice** | Software Engineering — Lesson #13 / Practice Work #13 (Submission Subject: Practice #13) |
 | **Class Schedule** | Tuesday, 16:00–19:00 |
 | **Scenario** | Smart Campus Room Availability Checker (Fictional Bookings, AC1–AC6) |
 | **Public Repository** | `https://github.com/kulimsire07/smart-campus-practice-13` |
